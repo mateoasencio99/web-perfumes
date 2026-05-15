@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Perfumes</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 166, 0, 0.12), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255, 217, 0, 0.08), transparent 30%),
+        linear-gradient(135deg, #08090c 0%, #101116 45%, #15161d 100%);
+      color: #f6f1ea;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 54px 18px 34px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(255,184,77,.35), transparent 40%),
+        linear-gradient(180deg, rgba(18,18,24,.96), rgba(10,10,14,.98));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(255, 174, 0, 0.08);
+      filter: blur(70px);
+      top: -180px;
+      left: -120px;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      filter: blur(60px);
+      right: -120px;
+      top: -120px;
+      pointer-events: none;
+    }
+
+    header h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(34px, 6vw, 68px);
+      letter-spacing: -.03em;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff, #ffd98d 60%, #ffb347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255, 196, 84, .2);
+      animation: fadeDown .8s ease;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+     .top-buttons {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+      animation: fadeDown 1s ease;
+    }
+
+       .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #242833, #111319);
+      color: #ffffff;
+      font-weight: 900;
+      letter-spacing: .02em;
+      text-decoration: none;
+      border: 1px solid rgba(255, 210, 120, .22);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06),
+        0 0 0 1px rgba(255, 210, 120, .08),
+        0 18px 40px rgba(0,0,0,.5);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+    }
+
+       .whatsapp-btn:hover {
+      transform: translateY(-5px) scale(1.03);
+      border-color: rgba(255, 215, 140, .5);
+      background: linear-gradient(135deg, #2b3040, #171a22);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.08),
+        0 0 24px rgba(255, 196, 84, .12),
+        0 24px 55px rgba(0,0,0,.62);
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 44px;
+    }
+
+       .filters {
+      position: sticky;
+      top: 12px;
+      z-index: 5;
+      background: linear-gradient(180deg, rgba(18,19,24,.92), rgba(11,12,16,.95));
+      backdrop-filter: blur(18px);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 16px;
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 30px;
+      margin-top: -24px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04),
+        0 20px 45px rgba(0,0,0,.38);
+    }
+
+       input, select {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.06);
+      background: linear-gradient(180deg, rgba(23,24,31,.95), rgba(15,16,21,.95));
+      color: #fff;
+      outline: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: .22s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+    }
+
+    select {
+      background-image:
+        linear-gradient(45deg, transparent 50%, #ffd98d 50%),
+        linear-gradient(135deg, #ffd98d 50%, transparent 50%),
+        linear-gradient(180deg, rgba(23,24,31,.95), rgba(15,16,21,.95));
+      background-position:
+        calc(100% - 22px) calc(50% - 3px),
+        calc(100% - 16px) calc(50% - 3px),
+        0 0;
+      background-size: 6px 6px, 6px 6px, 100% 100%;
+      background-repeat: no-repeat;
+      padding-right: 48px;
+    }
+
+    select option {
+      background: #12141a;
+      color: #f6f1ea;
+      padding: 12px;
+      border: none;
+    }
+
+     input:focus, select:focus {
+      border-color: rgba(255, 201, 102, .4);
+      background: linear-gradient(180deg, rgba(28,29,37,.98), rgba(16,17,22,.98));
+      box-shadow:
+        0 0 0 4px rgba(255, 201, 102, .08),
+        0 10px 25px rgba(0,0,0,.25);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin: 18px 0;
+      color: #d7c8b5;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(216,173,102,.13);
+      color: #f7d9a2;
+      border: 1px solid rgba(216,173,102,.25);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+     .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+     .card {
+      position: relative;
+      border-radius: 26px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(31,32,40,.92), rgba(17,18,24,.96));
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 20px 45px rgba(0,0,0,.28);
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      animation: fadeCard .35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 201, 102, .28);
+      box-shadow: 0 28px 60px rgba(0,0,0,.38);
+    }
+
+    @keyframes fadeCard {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+     .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(255,190,92,.22), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,.04), transparent 32%);
+      pointer-events: none;
+    }
+
+    .card h3 {
+      position: relative;
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.32;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      position: relative;
+      color: #d7c8b5;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .price-row {
+      position: relative;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+     .price {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffd98d;
+      text-shadow: 0 0 20px rgba(255, 205, 113, .18);
+    }
+
+       .buy-link {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #242833, #111319);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 13px;
+      border: 1px solid rgba(255, 210, 120, .18);
+      white-space: nowrap;
+      transition: .22s ease;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 12px 24px rgba(0,0,0,.35);
+    }
+
+      .buy-link:hover {
+      transform: translateY(-2px) scale(1.05);
+      border-color: rgba(255, 215, 140, .45);
+      background: linear-gradient(135deg, #2c3140, #171a22);
+      box-shadow:
+        0 0 18px rgba(255, 196, 84, .1),
+        0 18px 36px rgba(0,0,0,.45);
+    }
+
+    
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 42px 20px;
+      border: 1px dashed rgba(255,255,255,.18);
+      border-radius: 20px;
+      color: #d7c8b5;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .filters { grid-template-columns: 1fr; }
+      .filters input { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
+      header { padding-top: 26px; }
+      .whatsapp-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Catálogo de Perfumes</h1>
+    
+    <div class="top-buttons">
+      <a class="whatsapp-btn" href="https://w.app/3rllck" target="_blank">Consultar perfumes que no estén en la lista</a>
+      <a class="whatsapp-btn" href="https://w.app/3rllck" target="_blank">Realizar compra</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters">
+      <input id="searchInput" type="text" placeholder="Buscar perfume por nombre..." />
+      <select id="brandFilter">
+        <option value="">Todas las marcas</option>
+      </select>
+      
+    </section>
+
+    <section class="stats">
+      <span id="resultCount"></span>
+      <span class="badge">Precios en USD</span>
+    </section>
+
+    <section id="perfumeGrid" class="grid"></section>
+    <section id="emptyState" class="empty">No se encontraron perfumes con esos filtros.</section>
+  </main>
+
+  <script>
+    const whatsappLink = 'https://w.app/3rllck';
+
+    const perfumes = [
+      { name: 'VELVET OUD HOMBRE EDP 100ML', price: 16.8, brand: 'Lattafa' },
+      { name: 'VELVET ROSE FEM EDP 100ML', price: 19.2, brand: 'Lattafa' },
+      { name: 'YARA ROSA EDP 100ML', price: 20.4, brand: 'Lattafa', viral: true },
+      { name: 'YARA MOI EDP 100ML', price: 19.2, brand: 'Lattafa', viral: true },
+      { name: 'YARA TOUS EDP 100ML', price: 19.2, brand: 'Lattafa', viral: true },
+      { name: 'ASAD EDP 100ML', price: 21.6, brand: 'Lattafa', viral: true },
+      { name: 'KHAMRAH EDP 100ML', price: 21.6, brand: 'Lattafa', viral: true },
+      { name: 'KHAMRAH QAHWA EDP 100ML', price: 21.6, brand: 'Lattafa', viral: true },
+      { name: 'KHAMRAH DUKHAN EDP 100ML', price: 19.2, brand: 'Lattafa', viral: true },
+      { name: 'AJWAD EDP 60ML', price: 12, brand: 'Lattafa' },
+      { name: 'FAKHAR DORADO EDP 100ML', price: 16.8, brand: 'Lattafa' },
+      { name: 'FAKHAR SILVER PLATINUM EDP 100ML', price: 22.8, brand: 'Lattafa' },
+      { name: 'FAKHAR ROSE EDP 100ML', price: 21.6, brand: 'Lattafa' },
+      { name: 'AJWAD PINK TO PINK EDP 60ML', price: 12, brand: 'Lattafa' },
+      { name: 'ASAD ZANZIBAR EDP 100ML', price: 18, brand: 'Lattafa', viral: true },
+      { name: 'ASAD ZANZIBAR PLATINUM LIMITED EDITION EDP 100ML', price: 22.8, brand: 'Lattafa', viral: true },
+      { name: 'ISHQ AL SHUYUKH SILVER EDP 100ML', price: 24, brand: 'Lattafa' },
+      { name: 'ISHQ AL SHUYUKH GOLD EDP 100ML', price: 24, brand: 'Lattafa' },
+      { name: 'NEBRAS EDP 100ML', price: 25.2, brand: 'Lattafa', viral: true },
+      { name: 'AL AMEED EDP 100ML', price: 22.8, brand: 'Lattafa' },
+      { name: 'AJWAA PRIDE COLLECTION EDP 90ML', price: 25.2, brand: 'Lattafa' },
+      { name: 'PISA PRIDE COLLECTION EDP 100ML', price: 48, brand: 'Lattafa' },
+      { name: 'VINTAGE RADIO PRIDE COLLECTION EDP 100ML', price: 30, brand: 'Lattafa', viral: true },
+      { name: 'CONFIDENTIAL PLATINUM EDP 100ML', price: 16.8, brand: 'Lattafa' },
+      { name: 'EJAAZI INTENSIVE SILVER EDP 100ML', price: 15.6, brand: 'Lattafa' },
+      { name: 'EMAAR EDP 100ML', price: 22.8, brand: 'Lattafa' },
+      { name: 'FAKHAR HOMME EDP 100ML', price: 25.2, brand: 'Lattafa' },
+      { name: 'HAYAATI MALKEY EDP 100ML', price: 18, brand: 'Lattafa' },
+      { name: 'HAYAATI FLORENCE EDP 100ML', price: 16.8, brand: 'Lattafa' },
+      { name: 'HAYAATI GOLD ELIXIR EDP 100ML', price: 16.8, brand: 'Lattafa' },
+      { name: 'HAYAATI H EDP 100ML', price: 21.6, brand: 'Lattafa' },
+      { name: 'HAYAATI M EDP 100ML', price: 18, brand: 'Lattafa' },
+      { name: 'MAAHIR BLACK EDP 100ML', price: 22.8, brand: 'Lattafa' },
+      { name: 'MAAHIR GOLD EDP 100ML', price: 21.6, brand: 'Lattafa' },
+      { name: 'MAAHIR LEGACY EDP 100ML', price: 26.4, brand: 'Lattafa', viral: true },
+      { name: 'MAYAR EDP 100ML', price: 22.8, brand: 'Lattafa', viral: true },
+      { name: 'MOHRA EDP 100ML', price: 14.4, brand: 'Lattafa' },
+      { name: 'MUSK SALAMA EDP 100ML', price: 20.4, brand: 'Lattafa' },
+      { name: 'OPULENT MUSK EDP 100ML', price: 15.6, brand: 'Lattafa' },
+      { name: 'OUD MOOD EDP 100ML', price: 15.6, brand: 'Lattafa' },
+      { name: 'QAAED EDP 100ML', price: 18, brand: 'Lattafa' },
+      { name: 'QIMMAH FOR MEN EDP 100ML', price: 16.8, brand: 'Lattafa' },
+      { name: 'QIMMAH FOR WOMEN EDP 100ML', price: 24, brand: 'Lattafa' },
+      { name: 'RAED LUXE EDP 100ML', price: 21.6, brand: 'Lattafa' },
+      { name: 'ASDAAF AMEERAT AL ARAB EDP 100ML', price: 15.6, brand: 'Asdaaf' },
+      { name: 'ASDAAF AMEERAT AL ARAB PRIVE ROSE EDP 100ML', price: 15.6, brand: 'Asdaaf' },
+      { name: 'ASDAAF AMEERAT AL ARAB BLACK EDP 100ML', price: 14.4, brand: 'Asdaaf' },
+      { name: 'ASDAAF ANWAAR AL ARAB IMPERIUM EDP 100ML', price: 14.4, brand: 'Asdaaf' },
+      { name: 'ASDAAF ANDALEEB EDP 100ML', price: 15.6, brand: 'Asdaaf' },
+      { name: 'AL NOBLE AMEER EDP 100ML', price: 21.6, brand: 'Lattafa' },
+      { name: 'AL NOBLE SAFEER EDP 100ML', price: 21.6, brand: 'Lattafa' },
+      { name: 'BADEE AL OUD OUD NOBLE BLUSH EDP 100ML', price: 22.8, brand: 'Lattafa', viral: true },
+      { name: 'BADEE AL OUD OUD FOR GLORY EDP 100ML', price: 25.2, brand: 'Lattafa', viral: true },
+      { name: 'BADEE AL OUD HONOR & GLORY EDP 100ML', price: 26.4, brand: 'Lattafa', viral: true },
+      { name: 'BADEE AL OUD SUBLIME EDP 100ML', price: 24.6, brand: 'Lattafa', viral: true },
+      { name: 'BADEE AL OUD AMETHYST EDP 100ML', price: 24, brand: 'Lattafa', viral: true },
+      { name: 'BAYAAN EDP 100ML', price: 24, brand: 'Lattafa' },
+      { name: 'ENIGMA EDP 100ML', price: 42, brand: 'Milestone' },
+      { name: 'ESSENCE EDP 100ML', price: 42, brand: 'Milestone' },
+      { name: 'KIT NICHE FEMME EDP 100ML + MIST 100ML + BODY LOTION 150ML + SHOWER GEL 150ML', price: 66, brand: 'Milestone' },
+      { name: 'PLACID EDP 100ML', price: 54, brand: 'Milestone' },
+      { name: 'PHARAOH RAMESSES I PARFUM 100ML', price: 84, brand: 'Milestone' },
+      { name: 'PHARAOH RAMESSES II PARFUM 100ML', price: 84, brand: 'Milestone' },
+      { name: 'KING EDP 100ML', price: 51.6, brand: 'Milestone' },
+      { name: 'KING PARFUM 100ML', price: 62.4, brand: 'Milestone' },
+      { name: 'VIKING DUBAI EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'VIKING BEIRUT EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'VIKING RIO EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'VIKING KASHMIR EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'VIKING CAIRO EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'NICHE EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'NICHE MASC EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'BLEU EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'DOUBLE BLEU EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'DON EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'QUEEN EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'GODDESS EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'ROSE EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'SCARLET EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'ONYX EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'CHOCOLATE EDP 100ML', price: 48, brand: 'Milestone' },
+      { name: 'ARABIANS TONKA EDP 100ML', price: 95, brand: 'Montale', viral: true },
+      { name: 'ROSES MUSK EDP 100ML', price: 86, brand: 'Montale' },
+      { name: 'AOUD AMBRE EDP 100ML', price: 85, brand: 'Montale' },
+      { name: 'AOUD GREDDY EDP 100ML', price: 88, brand: 'Montale' },
+      { name: 'AOUD MELODY EDP 100ML', price: 88, brand: 'Montale' },
+      { name: 'ARABIANS EDP 100ML', price: 84, brand: 'Montale' },
+      { name: 'CHOCOLATE GREEDY EDP 100ML', price: 84, brand: 'Montale' },
+      { name: 'DARK AOUD EDP 100ML', price: 88, brand: 'Montale' },
+      { name: 'DARK PURPLE EDP 100ML', price: 88, brand: 'Montale' },
+      { name: 'VELVET FLOWERS EDP 100ML', price: 80, brand: 'Montale' },
+      { name: 'SANDFLOWERS EDP 100ML', price: 80, brand: 'Montale' },
+      { name: 'GOLD FLOWERS EDP 100ML', price: 81, brand: 'Montale' },
+      { name: 'AOUD LEATHER EDP 100ML', price: 81, brand: 'Montale' },
+      { name: 'WHITE MUSK EDP 100ML', price: 80, brand: 'Montale' },
+      { name: 'WHITE AOUD EDP 100ML', price: 82, brand: 'Montale' },
+      { name: 'ATTAR EDP 100ML', price: 80, brand: 'Montale' },
+      { name: 'BOISE VANILLE EDP 100ML', price: 85, brand: 'Montale' },
+      { name: 'ORCHID POWDER EDP 100ML', price: 80, brand: 'Montale' },
+      { name: 'MANGO MANGA EDP 100ML', price: 96, brand: 'Montale' },
+      { name: 'HAWAS LONDON EDP 100ML', price: 54, brand: 'Rasasi', viral: true },
+      { name: 'HAWAS FOR HER EDP 100ML', price: 21.6, brand: 'Rasasi', viral: true },
+      { name: 'HAWAS MEN EDP 100ML', price: 27.6, brand: 'Rasasi', viral: true },
+      { name: 'HAWAS ELIXIR EDP 100ML', price: 32.4, brand: 'Rasasi', viral: true },
+      { name: 'HAWAS BLACK EDP 100ML', price: 26.4, brand: 'Rasasi', viral: true },
+      { name: 'HAWAS ICE EDP 100ML', price: 60, brand: 'Rasasi', viral: true },
+      { name: 'HAWAS ECLAT FOR HER EDP 100ML', price: 33.6, brand: 'Rasasi', viral: true },
+      { name: 'LIQUID BRUN EDP 100ML', price: 30, brand: 'French Avenue', viral: true },
+      { name: 'SPECTRE GHOST EDP 100ML', price: 39.6, brand: 'French Avenue', viral: true },
+      { name: 'COCONUT LECHE EDP 80ML', price: 38.4, brand: 'French Avenue' },
+      { name: 'AETHER EXTRAIT 100ML', price: 42, brand: 'French Avenue' },
+      { name: 'PINNACE NOIR EDP 100ML', price: 36, brand: 'French Avenue' },
+      { name: 'PINNACE EDP 100ML', price: 36, brand: 'French Avenue' },
+      { name: 'ECLAIR AFFAIR EDP 100ML', price: 30, brand: 'French Avenue', viral: true },
+      { name: 'OPUS GRANDE EXTRAIT 100ML', price: 30, brand: 'French Avenue' },
+      { name: 'TROPICAL KISS EDP 80ML', price: 36, brand: 'French Avenue' },
+      { name: 'LUSCIOUS EDP 100ML', price: 36, brand: 'French Avenue' },
+      { name: 'SH MALLOW FLUFF EDP 100ML', price: 30, brand: 'French Avenue' },
+      { name: 'VULCAN BAIE EDP 100ML', price: 38.4, brand: 'French Avenue' },
+      { name: 'VENENO BIANCO EDP 100ML', price: 38.4, brand: 'French Avenue' },
+      { name: 'ATLANTIS EXTRAIT EDP 100ML', price: 48, brand: 'French Avenue' },
+      { name: 'GRECIA ROSA EXTRAIT 100ML', price: 36, brand: 'French Avenue' },
+      { name: 'VENENO SCARLET EXTRAIT 100ML', price: 36, brand: 'French Avenue' },
+      { name: 'FIRESTORM EDP 100ML', price: 48, brand: 'French Avenue' },
+      { name: 'THUNDER EDP 100ML', price: 36, brand: 'French Avenue' },
+      { name: 'SULTRY WOODS EDP 80ML', price: 33.6, brand: 'French Avenue' },
+      { name: 'AMBER D OR BY EDP 100ML', price: 33.6, brand: 'French Avenue' },
+      { name: 'TOBACCO FEU EDP 100ML', price: 33.6, brand: 'French Avenue' },
+      { name: 'NECTARE EXTRAIT 90ML', price: 30, brand: 'French Avenue' },
+      { name: 'IRIDA EXTRAIT BY 100ML', price: 32.4, brand: 'French Avenue' },
+      { name: 'FIERTE LUNA 100ML', price: 48, brand: 'French Avenue' },
+      { name: 'RAVINE GINGER EXTRAIT 100ML', price: 52.8, brand: 'French Avenue' },
+      { name: 'RAVINE ICE EXTRAIT 100ML', price: 52.8, brand: 'French Avenue' },
+      { name: 'GROW EXTRAIT 100ML', price: 52.8, brand: 'French Avenue' },
+      { name: '212 MEN NYC EDT 100ML', price: 55, brand: 'Carolina Herrera' },
+      { name: '212 MEN HEROES FOREVER YOUNG EDT 90ML', price: 58, brand: 'Carolina Herrera' },
+      { name: '212 SEXY MASC EDP 100ML', price: 48, brand: 'Carolina Herrera' },
+      { name: '212 VIP ROSE EDP 80ML', price: 65, brand: 'Carolina Herrera' },
+      { name: '212 VIP FEM EDP 80ML', price: 60, brand: 'Carolina Herrera' },
+      { name: 'BAD BOY EDT 100ML', price: 60, brand: 'Carolina Herrera' },
+      { name: 'CH PASION MEN EDP 100ML', price: 60, brand: 'Carolina Herrera' },
+      { name: 'BAD BOY COBALT ELIXIR EDP 100ML', price: 74, brand: 'Carolina Herrera' },
+      { name: '212 VIP MEN ARE YOU ON THE LIST NYC EDT 100ML', price: 54, brand: 'Carolina Herrera' },
+      { name: '212 VIP BLACK ELIXIR EDP 100ML', price: 72, brand: 'Carolina Herrera' },
+      { name: 'GOOD GIRL CLASICO EDP 80ML', price: 90, brand: 'Carolina Herrera', viral: true },
+      { name: 'GOOD GIRL BOWTASTIC EDP 80ML', price: 99, brand: 'Carolina Herrera' },
+      { name: 'GOOD GIRL COLOR MANIA EDP 80ML', price: 103, brand: 'Carolina Herrera' },
+      { name: 'KIT BAD BOY COBALT EDP 100ML + SHOWER GEL 100ML', price: 75, brand: 'Carolina Herrera' },
+      { name: 'KIT GOOD GIRL CLASICO EDP 80ML + EDP 10ML + BODY LOTION 100ML', price: 115, brand: 'Carolina Herrera' },
+      { name: 'LA BOMBA EDP 80ML', price: 90, brand: 'Carolina Herrera' },
+      { name: 'KIT DIVINE EDP 100ML + BODY LOTION 75ML', price: 100, brand: 'Jean Paul Gaultier' },
+      { name: 'LE MALE ELIXIR PARFUM 125ML', price: 82, brand: 'Jean Paul Gaultier', viral: true },
+      { name: 'LE MALE ELIXIR PARFUM 75ML', price: 61, brand: 'Jean Paul Gaultier' },
+      { name: 'LE MALE EDT 125ML', price: 67, brand: 'Jean Paul Gaultier' },
+      { name: 'LA BELLE EDP 125ML', price: 75, brand: 'Jean Paul Gaultier' },
+      { name: 'SCANDAL LE PARFUM INTENSE FEM EDP 80ML', price: 78, brand: 'Jean Paul Gaultier' },
+      { name: 'LE BEAU EDT 125ML', price: 60, brand: 'Jean Paul Gaultier', viral: true },
+      { name: 'SCANDAL LE PARFUM FEM EDP 80ML', price: 78, brand: 'Jean Paul Gaultier' },
+      { name: 'LE MALE LE MAXI MALE EDT 200ML', price: 76, brand: 'Jean Paul Gaultier' },
+      { name: 'SCANDAL ABSOLU HIM PARFUM CONCENTRE 100ML', price: 91, brand: 'Jean Paul Gaultier' },
+      { name: 'SCANDAL ABSOLU FEM PARFUM CONCENTRE 80ML', price: 80, brand: 'Jean Paul Gaultier' },
+      { name: 'SCANDAL FEM LE PARFUM EDP INTENSE 80ML', price: 78, brand: 'Jean Paul Gaultier' },
+      { name: 'SCANDAL FEM CLASICO EDP 80ML', price: 68, brand: 'Jean Paul Gaultier' },
+      { name: 'LE BEAU PARADISE GARDEN EDP 75ML', price: 62, brand: 'Jean Paul Gaultier', viral: true },
+      { name: 'LA BELLE FLOWER EDITION EDP 100ML', price: 86, brand: 'Jean Paul Gaultier' },
+      { name: 'LE BEAU FLOWER EDITION EDP 125ML', price: 83, brand: 'Jean Paul Gaultier' },
+      { name: 'PATCHOULI INK DARK WOODS BY MONTBLANC EDP 125ML', price: 40, brand: 'Montblanc' },
+      { name: 'CK N 2 U BY CALVIN KLEIN EDT 150ML', price: 20, brand: 'Calvin Klein' },
+      { name: 'LIGHT BLUE CAPRI IN LOVE FEM EDP 100ML BY DOLCE GABBANA', price: 80, brand: 'Dolce & Gabbana' },
+      { name: 'LIGHT BLUE CAPRI IN LOVE MASC EDP 100ML BY DOLCE GABBANA', price: 70, brand: 'Dolce & Gabbana' },
+      { name: 'L HOMME BY YVES SAINT LAURENT EDT 100ML', price: 50, brand: 'Yves Saint Laurent' },
+      { name: 'YVES SAINT LAURENT MYSLF EDP 100ML', price: 104, brand: 'Yves Saint Laurent', viral: true },
+      { name: 'YVES SAINT LAURENT Y EDP 100ML', price: 99, brand: 'Yves Saint Laurent', viral: true },
+      { name: 'YVES SAINT LAURENT Y EDT 100ML', price: 73, brand: 'Yves Saint Laurent' },
+      { name: 'PHANTOM MY HERO BY EMPER EDP 100ML', price: 22, brand: 'Emper' },
+      { name: 'JOOP HOMME EDT 125ML', price: 18, brand: 'Joop' },
+      { name: 'ZAFEER OUD VANILLE BY ALEXANDRE J EDP 100ML', price: 60, brand: 'Alexandre J' },
+      { name: 'MANDARINE SULTANE BY ALEXANDRE J EDP 100ML', price: 60, brand: 'Alexandre J' },
+      { name: 'SILVER OMBRE BY ALEXANDRE J EDP 100ML', price: 60, brand: 'Alexandre J' },
+      { name: 'ROSE ALBA BY ALEXANDRE J EDP 100ML', price: 60, brand: 'Alexandre J' },
+      { name: 'GOLDEN OUD BY ALEXANDRE J EDP 100ML', price: 60, brand: 'Alexandre J' },
+      { name: 'BLACK MUSCS BY ALEXANDRE J EDP 100ML', price: 60, brand: 'Alexandre J' },
+      { name: 'MORNING MUSCS BY ALEXANDRE J EDP 100ML', price: 60, brand: 'Alexandre J' },
+      { name: 'TERRE D HERMES BY HERMES EDT 100ML', price: 85, brand: 'Hermes' },
+      { name: 'SISTERLAND GREEN JASMINE EDT 80ML BY UNITED COLORS OF BENETTON', price: 18, brand: 'Benetton' },
+      { name: 'SISTERLAND BLUE NEROLI EDT 80ML BY UNITED COLORS OF BENETTON', price: 18, brand: 'Benetton' },
+      { name: 'SISTERLAND YELLOW PEONY EDT 80ML BY UNITED COLORS OF BENETTON', price: 18, brand: 'Benetton' },
+      { name: 'SISTERLAND BLUSH CHERRY EDP 80ML BY UNITED COLORS OF BENETTON', price: 22, brand: 'Benetton' },
+      { name: 'SISTERLAND GOLD VANILLA EDP 80ML BY UNITED COLORS OF BENETTON', price: 22, brand: 'Benetton' },
+      { name: 'SISTERLAND RED ROSE EDT 80ML BY UNITED COLORS OF BENETTON', price: 18, brand: 'Benetton' },
+      { name: 'WE ARE TRIBE INTENSE EDP 90ML BY UNITED COLORS OF BENETTON', price: 20, brand: 'Benetton' },
+      { name: 'DANCE EDT 80ML BY SHAKIRA', price: 15, brand: 'Shakira' },
+      { name: 'DANCE MIDNIGHT MUSE EDT 80ML BY SHAKIRA', price: 15, brand: 'Shakira' },
+      { name: 'DANCE RED MIDNIGHT EDT 80ML BY SHAKIRA', price: 15, brand: 'Shakira' },
+      { name: 'DANCE MIDNIGHT EDT 80ML BY SHAKIRA', price: 15, brand: 'Shakira' },
+      { name: 'DANCE DIAMOND EDT 80ML BY SHAKIRA', price: 15, brand: 'Shakira' },
+      { name: 'SHAKIRA EDT 80ML BY SHAKIRA', price: 15, brand: 'Shakira' },
+      { name: 'SPICEBOMB INFRARED BY VIKTOR & ROLF EDT 90ML', price: 70, brand: 'Viktor & Rolf' },
+      { name: 'SPICEBOMB NIGHT VISION BY VIKTOR & ROLF EDT 90ML', price: 62, brand: 'Viktor & Rolf' },
+      { name: 'SPICEBOMB EXTREME EDP 90ML VIKTOR & ROLF', price: 73, brand: 'Viktor & Rolf', viral: true },
+      { name: 'SPIRIT MILLIONAIRE BY LOMANI EDT 100ML', price: 15, brand: 'Lomani' },
+      { name: 'NARCISO RODRIGUEZ VETIVER MUSC FOR HIM EDT 100ML', price: 52, brand: 'Narciso Rodriguez' },
+      { name: 'L INTERDIT BY GIVENCHY EAU DE PARFUM ROUGE 80ML', price: 80, brand: 'Givenchy' },
+      { name: 'L INTERDIT BY GIVENCHY EAU DE PARFUM INTENSE 80ML', price: 90, brand: 'Givenchy' },
+      { name: 'EROS ENERGY POUR HOMME BY VERSACE EDP 100ML', price: 82, brand: 'Versace', viral: true },
+      { name: 'STRONGER WITH YOU INTENSELY BY EMPORIO ARMANI EDP 100ML', price: 89, brand: 'Armani', viral: true },
+      { name: 'STRONGER WITH YOU ABSOLUTELY BY EMPORIO ARMANI PARFUM 100ML', price: 90, brand: 'Armani', viral: true },
+      { name: 'THE MOST WANTED INTENSE EDP 100ML BY AZZARO', price: 65, brand: 'Azzaro', viral: true },
+      { name: 'ONE BY CALVIN KLEIN EDT 100ML', price: 25, brand: 'Calvin Klein' },
+      { name: 'ONE BY CALVIN KLEIN EDT 200ML', price: 32, brand: 'Calvin Klein' },
+      { name: 'KIT BLACK ORCHID EDP 100ML + ALL OVER BODY SPRAY 150ML BY TOM FORD', price: 162, brand: 'Tom Ford' },
+      { name: 'JASMIN ROUGE EDP 100ML BY TOM FORD', price: 272, brand: 'Tom Ford' },
+      { name: 'BITTER PEACH BY TOM FORD EDP 50ML', price: 222, brand: 'Tom Ford' },
+      { name: 'HACIVAT X BY NISHANE EDP 100ML', price: 212, brand: 'Nishane', viral: true },
+      { name: 'PEGASUS BY PARFUMS DE MARLY EDP 125ML', price: 192, brand: 'Parfums de Marly' },
+      { name: 'HALTANE BY PARFUMS DE MARLY EDP 125ML', price: 217, brand: 'Parfums de Marly' },
+      { name: 'PERSEUS BY PARFUMS DE MARLY EDP 125ML', price: 182, brand: 'Parfums de Marly' },
+      { name: 'GREENLEY BY PARFUMS DE MARLY EDP 125ML', price: 232, brand: 'Parfums de Marly' },
+      { name: 'MADISON AVENUE BY BOND NO 9 EDP 100ML', price: 222, brand: 'Bond No 9' },
+      { name: 'AMORE CAPRI BY GUESS EDT 100ML', price: 25, brand: 'Guess' },
+      { name: 'KIT BVLGARI AQUA EDT 100ML + EDT 15ML', price: 60, brand: 'Bvlgari' },
+      { name: 'KIT BOTTLED N2 BY HUGO BOSS EDT 100ML + SHOWER GEL 100ML + DEODORANT 75G', price: 62, brand: 'Hugo Boss' },
+      { name: 'LIGHT BLUE BY DOLCE & GABBANA EDT 125ML', price: 52, brand: 'Dolce & Gabbana' },
+      { name: 'LIGHT BLUE BY DOLCE & GABBANA EDT 100ML FEM', price: 45, brand: 'Dolce & Gabbana' },
+      { name: 'FUSION D ISSEY BY ISSEY MIYAKE EDT 100ML', price: 40, brand: 'Issey Miyake' },
+      { name: 'L EAU D ISSEY SPORT BY ISSEY MIYAKE EDT 100ML', price: 30, brand: 'Issey Miyake' },
+      { name: 'BODY SPLASH ARI BY ARIANA GRANDE BRUME 236ML', price: 10, brand: 'Ariana Grande' },
+      { name: 'BODY SPLASH CLOUD BY ARIANA GRANDE BRUME 236ML', price: 10, brand: 'Ariana Grande' },
+      { name: 'ANGE OU DEMON BY GIVENCHY EDP 100ML', price: 75, brand: 'Givenchy' },
+      { name: 'SAUVAGE BY DIOR EDP 100ML', price: 96, brand: 'Dior', viral: true },
+      { name: 'SAUVAGE BY DIOR EDT 100ML', price: 81, brand: 'Dior' },
+      { name: 'PHANTOM BY PACO RABANNE EDT 100ML', price: 68, brand: 'Paco Rabanne' },
+      { name: 'BLACK XS BY PACO RABANNE EDT 100ML', price: 70, brand: 'Paco Rabanne' },
+      { name: 'OLYMPEA BY PACO RABANNE EDP 80ML', price: 70, brand: 'Paco Rabanne' },
+      { name: 'ONE MILLION ELIXIR BY PACO RABANNE EDP 100ML', price: 75, brand: 'Paco Rabanne', viral: true },
+      { name: 'ONE MILLION ROYAL BY PACO RABANNE EDP 100ML', price: 70, brand: 'Paco Rabanne' },
+      { name: 'MY WAY BY GIORGIO ARMANI EDP 90ML', price: 96, brand: 'Armani', viral: true },
+      { name: 'LA VIE EST BELLE BY LANCOME EDP 100ML', price: 77, brand: 'Lancome', viral: true },
+      { name: 'PURE XS FEM BY PACO RABANNE EDP 80ML', price: 75, brand: 'Paco Rabanne' },
+      { name: 'NARCISO RODRIGUEZ FOR HER EDP 100ML', price: 63, brand: 'Narciso Rodriguez' },
+      { name: 'THE ONLY ONE BY DOLCE & GABBANA EDP 100ML', price: 60, brand: 'Dolce & Gabbana' },
+      { name: '9 PM EDP 100ML', price: 36, brand: 'Afnan', viral: true },
+      { name: '9 PM BLACK EDP 100ML', price: 38, brand: 'Afnan', viral: true },
+      { name: '9 PM DIVE EDP 100ML', price: 36, brand: 'Afnan', viral: true },
+      { name: '9 PM POUR FEMME EDP 100ML', price: 34, brand: 'Afnan', viral: true },
+      { name: '9 PM REBEL EDP 100ML', price: 38, brand: 'Afnan', viral: true },
+      { name: '9 PM ELIXIR EDP 100ML', price: 40, brand: 'Afnan', viral: true },
+      { name: 'ASAD BOURBON EDP 100ML', price: 35, brand: 'Lattafa', viral: true },
+      { name: '9 AM DIVE EDP 100ML', price: 34, brand: 'Afnan', viral: true },
+      { name: '9 AM POUR FEMME EDP 100ML', price: 34, brand: 'Afnan', viral: true },
+      { name: 'SUPREMACY NOT ONLY INTENSE EDP 100ML', price: 58, brand: 'Afnan', viral: true },
+      { name: 'SUPREMACY SILVER EDP 100ML', price: 42, brand: 'Afnan', viral: true },
+      { name: 'SUPREMACY IN OUD EDP 100ML', price: 48, brand: 'Afnan', viral: true },
+      { name: 'SUPREMACY PURPLE EDP 100ML', price: 42, brand: 'Afnan', viral: true },
+      { name: 'ODYSSEY HOMME EDP 100ML', price: 35, brand: 'Armaf', viral: true },
+      { name: 'ODYSSEY MANDARIN SKY EDP 100ML', price: 38, brand: 'Armaf', viral: true },
+      { name: 'ODYSSEY AQUA EDP 100ML', price: 36, brand: 'Armaf', viral: true },
+      { name: 'ODYSSEY SPECTRA EDP 100ML', price: 40, brand: 'Armaf', viral: true },
+      { name: 'ODYSSEY MEGA EDP 100ML', price: 38, brand: 'Armaf', viral: true },
+      { name: 'ODYSSEY TYRANT EDP 100ML', price: 39, brand: 'Armaf', viral: true },
+      { name: 'ODYSSEY LIMONI FRESH EDP 100ML', price: 38, brand: 'Armaf', viral: true },
+      { name: 'CLUB DE NUIT INTENSE MAN EDT 105ML', price: 45, brand: 'Armaf', viral: true },
+      { name: 'CLUB DE NUIT INTENSE MAN EDP 200ML', price: 62, brand: 'Armaf', viral: true },
+      { name: 'CLUB DE NUIT UNTOLD EDP 105ML', price: 55, brand: 'Armaf', viral: true },
+      { name: 'CLUB DE NUIT ICONIC EDP 105ML', price: 58, brand: 'Armaf', viral: true },
+      { name: 'CLUB DE NUIT SILLAGE EDP 105ML', price: 52, brand: 'Armaf', viral: true },
+      { name: 'CLUB DE NUIT URBAN MAN ELIXIR EDP 105ML', price: 55, brand: 'Armaf', viral: true },
+      { name: 'BHARARA KING EDP 100ML', price: 75, brand: 'Bharara', viral: true },
+      { name: 'BHARARA KING PARFUM 100ML', price: 82, brand: 'Bharara', viral: true },
+      { name: 'BHARARA NICHE EDP 100ML', price: 65, brand: 'Bharara', viral: true },
+      { name: 'BHARARA BLEU EDP 100ML', price: 68, brand: 'Bharara', viral: true }
+    ];
+
+    const adjustedPerfumes = perfumes
+      .filter(p => !p.name.toUpperCase().includes('CAJA TESTER'))
+      .map(p => ({ ...p, finalPrice: Number((p.price + 10).toFixed(2)) }));
+
+    const searchInput = document.getElementById('searchInput');
+    const brandFilter = document.getElementById('brandFilter');
+    
+    const perfumeGrid = document.getElementById('perfumeGrid');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function normalize(text) {
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function formatPrice(price) {
+      return price.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function loadBrands() {
+      const brands = [...new Set(adjustedPerfumes.map(p => p.brand))].sort((a, b) => a.localeCompare(b));
+      brands.forEach(brand => {
+        const option = document.createElement('option');
+        option.value = brand;
+        option.textContent = brand;
+        brandFilter.appendChild(option);
+      });
+    }
+
+    function renderPerfumes() {
+      const search = normalize(searchInput.value.trim());
+      const brand = brandFilter.value;
+      
+
+      const filtered = adjustedPerfumes.filter(p => {
+        const matchesName = normalize(p.name).includes(search);
+        const matchesBrand = !brand || p.brand === brand;
+        return matchesName && matchesBrand;
+      });
+
+      perfumeGrid.innerHTML = '';
+      emptyState.style.display = filtered.length ? 'none' : 'block';
+      resultCount.textContent = `${filtered.length} perfume${filtered.length === 1 ? '' : 's'} encontrado${filtered.length === 1 ? '' : 's'}`;
+
+      filtered.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div>
+            
+            <h3>${p.name}</h3>
+            <div class="brand">${p.brand}</div>
+          </div>
+          <div class="price-row">
+            <div class="price">USD ${formatPrice(p.finalPrice)}</div>
+            <a class="buy-link" href="${whatsappLink}" target="_blank">Comprar</a>
+          </div>
+        `;
+        perfumeGrid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener('input', renderPerfumes);
+    brandFilter.addEventListener('change', renderPerfumes);
+    
+
+    loadBrands();
+    renderPerfumes();
+  </script>
+</body>
+</html>
